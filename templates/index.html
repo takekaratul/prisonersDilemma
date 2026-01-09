@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid gap-6 md:grid-cols-2">
+  {% if error %}
+  <div class="md:col-span-2">
+    <div class="rounded-lg bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3">
+      {% if error == 'BAD_PASSWORD' %}
+        Incorrect password for this name in the room.
+      {% elif error == 'NO_ROOM' %}
+        Room code not found. Please check and try again.
+      {% else %}
+        Could not join the room. Please try again.
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  <section class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-lg font-semibold mb-4">Create a Room</h2>
+    <form action="/create-room" method="post" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium">Your Name</label>
+        <input name="name" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="Host name" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Password (optional)</label>
+        <input name="password" type="password" class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="Set a password" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium">Min Rounds per Player</label>
+          <input name="rounds_min" type="number" min="1" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="e.g. 2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Max Rounds per Player</label>
+          <input name="rounds_max" type="number" min="1" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="e.g. 5" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-2">Choose Avatar</label>
+        <div class="grid grid-cols-6 gap-2">
+          {% for a in avatars %}
+          <label class="cursor-pointer">
+            <input type="radio" name="avatar" value="{{ a }}" class="sr-only" {% if loop.first %}checked{% endif %}>
+            <img src="/static/{{ a }}" alt="avatar" class="rounded-lg ring-2 ring-transparent hover:ring-indigo-400" />
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="w-full rounded bg-blue-600 text-white py-2 font-medium hover:bg-blue-700">Create</button>
+    </form>
+  </section>
+  <section class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-lg font-semibold mb-4">Join a Room</h2>
+    <form action="/join-room" method="post" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium">Room Code</label>
+        <input name="code" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 uppercase" placeholder="ABC123" value="{{ code_prefill }}" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Your Name</label>
+        <input name="name" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="Player name" value="{{ name_prefill }}" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Password</label>
+        <input name="password" type="password" class="mt-1 w-full rounded border border-slate-300 px-3 py-2" placeholder="Enter your password" />
+        <p class="text-xs text-slate-500 mt-1">If this name is new to the room, the password will be set on first join.</p>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-2">Choose Avatar</label>
+        <div class="grid grid-cols-6 gap-2">
+          {% for a in avatars %}
+          <label class="cursor-pointer">
+            <input type="radio" name="avatar" value="{{ a }}" class="sr-only" {% if loop.first %}checked{% endif %}>
+            <img src="/static/{{ a }}" alt="avatar" class="rounded-lg ring-2 ring-transparent hover:ring-indigo-400" />
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="w-full rounded bg-emerald-600 text-white py-2 font-medium hover:bg-emerald-700">Join</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

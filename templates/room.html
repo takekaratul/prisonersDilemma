@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-lg font-semibold">Room {{ room.code }}</h2>
+      <p class="text-slate-600 text-sm">Welcome, {{ player.name }}{% if is_host %} (Host){% endif %}</p>
+    </div>
+    {% if is_host %}
+    <div class="flex items-center gap-3">
+      <form action="/room/{{ room.code }}/start-round" method="post">
+        <input type="hidden" name="pid" value="{{ player.id }}" />
+        <button class="rounded bg-indigo-600 text-white px-4 py-2 text-sm font-medium hover:bg-indigo-700">Start Round</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-3">
+    <section class="bg-white rounded-xl shadow p-4">
+      <h3 class="font-semibold mb-3">Players</h3>
+      <ul id="players" class="space-y-2">
+        {% for p in room.players.values() %}
+        <li class="flex items-center justify-between">
+          <span class="flex items-center gap-2"><img src="/static/{{ p.avatar }}" alt="avatar" class="w-6 h-6 rounded"/> {{ p.name }}</span>
+          <span class="text-slate-500 text-sm">Score: <span class="font-semibold" data-score="{{ p.id }}">{{ p.score }}</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="bg-white rounded-xl shadow p-4 md:col-span-2">
+      <h3 class="font-semibold mb-3">Current Round</h3>
+      <div id="round" class="space-y-3 relative">
+        <p id="round-info" class="text-slate-600">Waiting for host to start a round.</p>
+        {% if room.current_round %}
+          <p class="text-slate-600">Playing: {{ player_names[room.current_round.player_a] }} vs {{ player_names[room.current_round.player_b] }}</p>
+        {% endif %}
+        <div id="history" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <h4 id="history-a-name" class="font-semibold text-slate-700"></h4>
+            <div id="history-a-list" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <h4 id="history-b-name" class="font-semibold text-slate-700"></h4>
+            <div id="history-b-list" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <div id="winner-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center">
+          <div class="w-full h-full bg-black/70 backdrop-blur-sm absolute inset-0"></div>
+          <div class="relative mx-auto max-w-2xl w-11/12 bg-white rounded-3xl shadow-2xl p-8 text-center">
+            <h3 class="text-4xl font-black mb-6">🏆 Champion(s)!</h3>
+            <ul id="winner-list" class="space-y-3 text-xl"></ul>
+            <p class="mt-6 text-slate-600 text-lg">Tournament finished. Congrats to the top scorers!</p>
+          </div>
+        </div>
+        <div id="choices" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <form action="/room/{{ room.code }}/choice" method="post" class="block">
+            <input type="hidden" name="pid" value="{{ player.id }}" />
+            <input type="hidden" name="choice" value="C" />
+            <button type="submit" aria-label="Cooperate" class="w-full rounded-xl bg-emerald-600 text-white px-6 py-6 text-2xl font-bold shadow hover:bg-emerald-700 active:scale-[0.99] transition">
+              🤝 Cooperate
+            </button>
+          </form>
+          <form action="/room/{{ room.code }}/choice" method="post" class="block">
+            <input type="hidden" name="pid" value="{{ player.id }}" />
+            <input type="hidden" name="choice" value="D" />
+            <button type="submit" aria-label="Defect" class="w-full rounded-xl bg-rose-600 text-white px-6 py-6 text-2xl font-bold shadow hover:bg-rose-700 active:scale-[0.99] transition">
+              🗡️ Defect
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.APP = { code: "{{ room.code }}", pid: "{{ player.id }}" };</script>
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="/static/js/room.js?v=6"></script>
+{% endblock %}

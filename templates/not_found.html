@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6">
+  <h2 class="text-lg font-semibold mb-2">Room Not Found</h2>
+  <p class="text-slate-600">No room with code {{ code|upper }} exists. Create or join another room.</p>
+</div>
+{% endblock %}
