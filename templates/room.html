@@ -23,7 +23,10 @@
         {% for p in room.players.values() %}
         <li class="flex items-center justify-between">
           <span class="flex items-center gap-2"><img src="/static/{{ p.avatar }}" alt="avatar" class="w-6 h-6 rounded"/> {{ p.name }}</span>
-          <span class="text-slate-500 text-sm">Score: <span class="font-semibold" data-score="{{ p.id }}">{{ p.score }}</span></span>
+          <span class="text-slate-500 text-sm">
+            <span>Rounds: <span class="font-semibold" data-rounds="{{ p.id }}">{{ room.rounds_played.get(p.id, 0) }}</span></span>
+            <span class="ml-3">Score: <span class="font-semibold" data-score="{{ p.id }}">{{ p.score }}</span></span>
+          </span>
         </li>
         {% endfor %}
       </ul>

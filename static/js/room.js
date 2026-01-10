@@ -65,6 +65,13 @@
     playersById = players;
   }
 
+  function updateRoundsPlayed(roundsPlayed){
+    Object.entries(roundsPlayed || {}).forEach(([id, count]) => {
+      const el = document.querySelector(`[data-rounds="${id}"]`);
+      if (el) el.textContent = count;
+    });
+  }
+
   function updateRound(room){
     if (!room || !room.current_round){
       roundInfo.textContent = 'Waiting for host to start a round.';
@@ -123,6 +130,7 @@
       if (msg.type === 'state'){
         const room = msg.room;
         updateScores(room?.players || {});
+        updateRoundsPlayed(room?.rounds?.played);
         updateRound(room);
         // Winner overlay
         if (room?.finished && winnerOverlay){
