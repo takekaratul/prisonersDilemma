@@ -11,6 +11,8 @@
   const histBList = document.getElementById('history-b-list');
   const winnerOverlay = document.getElementById('winner-overlay');
   const winnerList = document.getElementById('winner-list');
+  const scenarioEl = document.getElementById('scenario');
+  const scenarioText = document.getElementById('scenario-text');
   let confettiIntervalId = null;
 
   function launchConfettiBurst(){
@@ -78,12 +80,20 @@
       choices.classList.add('hidden');
       if (historyEl) historyEl.classList.add('hidden');
       if (winnerOverlay) winnerOverlay.classList.add('hidden');
+      if (scenarioEl) scenarioEl.classList.add('hidden');
       return;
     }
     const a = room.current_round.a;
     const b = room.current_round.b;
     const mePlaying = (pid === a || pid === b);
     roundInfo.textContent = `Playing: ${nameFor(a)} vs ${nameFor(b)}`;
+    // Display scenario if available
+    if (scenarioEl && scenarioText && room.current_round.scenario){
+      scenarioText.textContent = room.current_round.scenario;
+      scenarioEl.classList.remove('hidden');
+    } else if (scenarioEl){
+      scenarioEl.classList.add('hidden');
+    }
     if (mePlaying && !room.current_round.resolved){
       choices.classList.remove('hidden');
     } else {
@@ -121,6 +131,11 @@
         const a = msg.players?.[0];
         const b = msg.players?.[1];
         roundInfo.textContent = `Round started: ${nameFor(a)} vs ${nameFor(b)}`;
+        // Display scenario if available
+        if (scenarioEl && scenarioText && msg.scenario){
+          scenarioText.textContent = msg.scenario;
+          scenarioEl.classList.remove('hidden');
+        }
         if (msg.players.includes(pid)){
           choices.classList.remove('hidden');
         } else {

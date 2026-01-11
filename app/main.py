@@ -88,7 +88,8 @@ async def start_round(code: str, pid: str = Form(...)):
     # notify via websockets
     payload = {
         "type": "round_start",
-        "players": [rnd.player_a, rnd.player_b] if rnd else []
+        "players": [rnd.player_a, rnd.player_b] if rnd else [],
+        "scenario": rnd.scenario if rnd else None
     }
     for ws in list(get_room_sockets(code.upper())):
         try:
@@ -146,6 +147,7 @@ async def submit_choice(code: str, pid: str = Form(...), choice: str = Form(...)
             "current_round": None if not room.current_round else {
                 "a": room.current_round.player_a,
                 "b": room.current_round.player_b,
+                "scenario": room.current_round.scenario,
                 "choice_a": room.current_round.choice_a,
                 "choice_b": room.current_round.choice_b,
                 "resolved": room.current_round.resolved,
@@ -190,6 +192,7 @@ async def websocket_room(ws: WebSocket, code: str):
                 "current_round": None if not room.current_round else {
                     "a": room.current_round.player_a,
                     "b": room.current_round.player_b,
+                    "scenario": room.current_round.scenario,
                     "choice_a": room.current_round.choice_a,
                     "choice_b": room.current_round.choice_b,
                     "resolved": room.current_round.resolved,

@@ -33,6 +33,112 @@ AVATARS = [
     "img/avatars/fruit-fig.svg",
 ]
 
+PRISONER_DILEMMA_SCENARIOS = [
+    "The Last Slice of Pizza: Share it or grab it?",
+    "The Bathroom Break: Leave the meeting together or one stays?",
+    "The Dating App Match: Both matched with the same person. Back off or pursue?",
+    "The Group Project: Both work hard or one freeloads?",
+    "The Parking Spot: Two drivers, one spot. Yield or race?",
+    "The Wi-Fi Password: Share passwords or keep them secret?",
+    "The Elevator Button: Both want floor 3. Who presses it?",
+    "The Gym Equipment: Last machine available. Share time or claim it?",
+    "The Birthday Gift: Both forgot. Chip in together or one pays?",
+    "The TV Remote: Want different shows. Take turns or grab it?",
+    "The Coffee Run: Both need coffee. One goes or both go?",
+    "The Restaurant Bill: Split evenly or itemize?",
+    "The Uber Ride: Both going same way. Share or separate rides?",
+    "The Netflix Password: Share account or keep separate?",
+    "The Office Snacks: Last donut. Share or grab it?",
+    "The Concert Tickets: Only one pair left. One buys or both try?",
+    "The Queue Jump: Both in hurry. Wait in line or cut?",
+    "The Movie Choice: Different preferences. Compromise or insist?",
+    "The Room Temperature: One hot, one cold. Find middle or one wins?",
+    "The Last Beer: Share it or chug it?",
+    "The Homework Copy: Share answers or work independently?",
+    "The Group Chat: Both saw message. Who responds first?",
+    "The Dishwashing: Both finished eating. Wash together or one does it?",
+    "The Vacation Planning: Different destinations. Compromise or vote?",
+    "The Gift Exchange: Both forgot to buy. Share one gift or none?",
+    "The Conference Call: Both muted. Who unmutes first?",
+    "The Seat Selection: Both want window. Share or one gets it?",
+    "The Last Cookie: Split it or one takes it?",
+    "The Meeting Prep: Both need to prepare. Help each other or solo?",
+    "The Parking Meter: One has change. Share or one pays?",
+    "The Phone Charger: Only one port. Share time or one uses it?",
+    "The Playlist Control: Different music taste. Take turns or battle?",
+    "The Grocery Shopping: Both need items. Go together or separately?",
+    "The Carpool: Both going to work. Drive together or separately?",
+    "The Restaurant Table: Last table for two. Share or one takes it?",
+    "The Movie Spoiler: One saw it, one didn't. Stay quiet or spoil?",
+    "The Office Chair: Both want the comfy one. Rotate or claim?",
+    "The Last Napkin: Share it or one uses it?",
+    "The Board Game: Both want to go first. Roll dice or flip coin?",
+    "The Zoom Background: Both need to change. Help each other or solo?",
+    "The Gym Shower: Last available. Wait or rush?",
+    "The Birthday Cake: Last slice. Share or claim it?",
+    "The Library Book: Both need the same book. Share or first wins?",
+    "The Parking Validation: One has ticket. Share or one validates?",
+    "The Hotel Room: One bed. Share or one sleeps on floor?",
+    "The Last Umbrella: Share it or one takes it?",
+    "The Office Printer: Both need to print. Take turns or queue?",
+    "The Elevator Wait: Both waiting. Enter together or one goes first?",
+    "The Restaurant Reservation: Last table. Share or one books it?",
+    "The Movie Tickets: Limited seats. Buy together or separately?",
+    "The Concert Merch: Last shirt in your size. Share or one buys?",
+    "The Coffee Shop: Last table. Share or one takes it?",
+    "The Office Meeting: Both need to present. Go together or one goes?",
+    "The Group Photo: Both want to be in front. Compromise or push?",
+    "The Last Bite: Share dessert or one finishes it?",
+    "The Parking Space: Tight spot. Help park or let them struggle?",
+    "The Office Birthday: Both forgot card. Sign together or one signs?",
+    "The Movie Snacks: One bag of popcorn. Share or one eats?",
+    "The Conference Room: Both need it. Share time or one books it?",
+    "The Last Chocolate: Split it or one takes it?",
+    "The Office Supplies: Last pen. Share or one keeps it?",
+    "The Restaurant Special: Last one available. Share or one orders?",
+    "The Movie Marathon: Different movies. Watch together or separately?",
+    "The Office Party: Both need to bring food. Coordinate or bring same?",
+    "The Last Seat: On the bus. Stand together or one sits?",
+    "The Group Project Deadline: Both procrastinated. Help each other or solo?",
+    "The Office Microwave: Both need it. Wait or rush?",
+    "The Restaurant Booth: Both prefer booths. Share or one gets it?",
+    "The Movie Theater: Both want center seats. Compromise or one wins?",
+    "The Office Happy Hour: Both want to go. Go together or separately?",
+    "The Last Drink: At the bar. Share or one finishes?",
+    "The Group Chat Reply: Both read message. Who responds?",
+    "The Office Parking: Both arrived late. Share spot or first wins?",
+    "The Restaurant Check: Both want to pay. Split or one pays?",
+    "The Movie Choice: Different genres. Compromise or flip coin?",
+    "The Office Desk: Both want window view. Rotate or one claims?",
+    "The Last Muffin: At breakfast. Share or one takes it?",
+    "The Group Presentation: Both need to speak. Share time or one dominates?",
+    "The Office Coffee: Last cup. Share or one drinks?",
+    "The Restaurant Wait: Long line. Wait together or one leaves?",
+    "The Movie Snacks: One large popcorn. Share or one eats?",
+    "The Office Meeting: Both need to contribute. Take turns or both speak?",
+    "The Last Sandwich: At lunch. Split or one takes it?",
+    "The Group Activity: Both want to participate. Share or one goes?",
+    "The Office Break: Both need break. Go together or separately?",
+    "The Restaurant Dessert: Last piece of cake. Share or one orders?",
+    "The Movie Time: Different showtimes. Go together or separately?",
+    "The Office Chair: Both want ergonomic one. Rotate or one keeps?",
+    "The Last Cookie: In the jar. Share or one takes it?",
+    "The Group Decision: Different opinions. Compromise or vote?",
+    "The Office Snacks: Last granola bar. Share or one takes it?",
+    "The Restaurant Table: Both prefer corner. Share or one gets it?",
+    "The Movie Genre: Different preferences. Take turns choosing?",
+    "The Office Project: Both assigned to it. Work together or divide?",
+    "The Last Drink: At the water cooler. Share or one finishes?",
+    "The Group Event: Both want to attend. Go together or separately?",
+    "The Office Supplies: Last stapler. Share or one keeps it?",
+    "The Restaurant Appetizer: Both want same one. Order two or share?",
+    "The Movie Seats: Both want aisle. Compromise or one gets it?",
+    "The Office Task: Both need to complete it. Help each other or solo?",
+    "The Last Bite: Of the cake. Share or one finishes it?",
+    "The Group Vote: Different choices. Discuss or just vote?",
+    "The Office Space: Both want bigger desk. Share space or one gets it?",
+]
+
 
 def generate_code(length: int = 6) -> str:
     return ''.join(random.choice(string.ascii_uppercase + string.digits) for _ in range(length))
@@ -58,6 +164,7 @@ class Player:
 class Round:
     player_a: str
     player_b: str
+    scenario: str = ""
     choice_a: Optional[str] = None  # 'C' or 'D'
     choice_b: Optional[str] = None
     resolved: bool = False
@@ -124,8 +231,27 @@ class Room:
             eligible = [p.id for p in self.players.values() if p.connected]
         if len(eligible) < 2:
             return None
-        pair = random.sample(eligible, 2)
-        self.current_round = Round(player_a=pair[0], player_b=pair[1])
+        # Find players with the lowest number of rounds played
+        min_rounds = min(self.rounds_played.get(pid, 0) for pid in eligible)
+        least_played = [pid for pid in eligible if self.rounds_played.get(pid, 0) == min_rounds]
+        
+        if len(least_played) >= 2:
+            # If we have at least 2 players with the minimum rounds, randomly pick 2 from them
+            pair = random.sample(least_played, 2)
+        else:
+            # If only one player has minimum rounds, pick that player
+            # and pick the other from players with second least rounds
+            player_a = least_played[0]
+            # Find second minimum rounds (exclude players with minimum rounds)
+            remaining = [pid for pid in eligible if pid != player_a]
+            if not remaining:
+                return None
+            second_min_rounds = min(self.rounds_played.get(pid, 0) for pid in remaining)
+            second_least_played = [pid for pid in remaining if self.rounds_played.get(pid, 0) == second_min_rounds]
+            player_b = random.choice(second_least_played)
+            pair = [player_a, player_b]
+        scenario = random.choice(PRISONER_DILEMMA_SCENARIOS)
+        self.current_round = Round(player_a=pair[0], player_b=pair[1], scenario=scenario)
         return self.current_round
 
     def apply_outcome(self) -> Optional[Dict[str, int]]:
