@@ -57,6 +57,9 @@
             <p class="mt-6 text-slate-600 text-lg">Tournament finished. Congrats to the top scorers!</p>
           </div>
         </div>
+        <div id="scenario" class="hidden mb-4 p-4 bg-indigo-50 border-2 border-indigo-200 rounded-xl">
+          <p id="scenario-text" class="text-lg font-semibold text-indigo-900 text-center"></p>
+        </div>
         <div id="choices" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2">
           <form action="/room/{{ room.code }}/choice" method="post" class="block">
             <input type="hidden" name="pid" value="{{ player.id }}" />
